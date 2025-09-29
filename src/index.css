@@ -1,13 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Font & Global */
 body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  @apply bg-gray-50 text-gray-900 font-sans leading-relaxed;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* 🌐 Navbar */
+.navbar {
+  @apply bg-white/90 backdrop-blur-md shadow-md sticky top-0 z-50;
+}
+.navbar-container {
+  @apply container mx-auto px-8 py-4 flex justify-between items-center;
+}
+.navbar-logo {
+  @apply text-2xl font-extrabold text-blue-600 tracking-tight;
+}
+.navbar-links {
+  @apply flex items-center space-x-8 text-gray-700 font-medium;
+}
+.navbar-link {
+  @apply hover:text-blue-600 transition;
+}
+.navbar-btn {
+  @apply ml-4 bg-blue-600 text-white px-5 py-2 rounded-lg shadow hover:bg-blue-700 transition;
+}
+
+/* 🌐 Footer */
+.footer {
+  @apply bg-gray-900 text-gray-300 py-10 mt-10;
+}
+.footer-container {
+  @apply container mx-auto px-6 text-center;
+}
+.footer-title {
+  @apply text-lg font-semibold mb-4 text-white;
+}
+.footer-links {
+  @apply flex justify-center space-x-8 mb-6;
+}
+.footer-link {
+  @apply hover:text-white transition;
+}
+.footer-copy {
+  @apply text-sm;
+}
+
+/* 📰 Post Card */
+.post-card {
+  @apply bg-white rounded-xl shadow-md p-6 flex flex-col hover:shadow-xl transition;
+}
+.post-title {
+  @apply text-xl font-semibold text-gray-800 mb-2;
+}
+.post-content {
+  @apply text-gray-600 mb-4 line-clamp-3;
+}
+.post-meta {
+  @apply mt-auto flex items-center justify-between text-sm text-gray-500;
 }
