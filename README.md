@@ -24,12 +24,9 @@ Users can create posts, view posts, and share their ideas with a clean UI.
 
 ## 📸 Screenshots
 _Add screenshots here after UI improvements._  
-Example:
-- 🏠 Home Page  
-- ➕ Create Post Page  
-- ℹ️ About Page  
 
----
+---public/img1.png
+![alt text](image.png)
 
 ## ⚙️ Installation & Setup
 

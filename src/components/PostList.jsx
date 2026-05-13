@@ -1,45 +1,21 @@
-import React from "react";
+import PostItem from "./PostItem";
 
-const PostList = ({ posts = [], title }) => {
+export default function PostList({ posts, onDelete }) {
+  if (!posts || posts.length === 0) {
+    return <p>No posts available</p>;
+  }
+
   return (
-    <div className="p-6 bg-gray-50 min-h-screen">
-      {title && (
-        <h2 className="text-3xl font-bold mb-6 text-center text-brown-700">
-          {title}
-        </h2>
-      )}
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-      {posts.length === 0 ? (
-        <p className="text-center text-gray-500">No posts found.</p>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {posts.map((post) => (
-            <div
-              key={post._id}
-              className="bg-white border rounded-xl shadow hover:shadow-lg p-5 transition duration-200 flex flex-col justify-between"
-            >
-              {/* Image */}
-              {post.image && (
-                <img
-                  src={post.image}
-                  alt={post.title}
-                  className="w-full h-40 object-cover rounded-lg mb-4"
-                />
-              )}
+      {posts.map((post) => (
+        <PostItem
+          key={post._id}
+          post={post}
+          onDelete={onDelete}
+        />
+      ))}
 
-              <h3 className="text-xl font-semibold text-gray-800 mb-2">
-                {post.title}
-              </h3>
-              <p className="text-gray-600 mb-4 line-clamp-3">{post.content}</p>
-              <p className="text-sm text-gray-500">
-                ✍️ By {post.author || "Anonymous"}
-              </p>
-            </div>
-          ))}
-        </div>
-      )}
     </div>
   );
-};
-
-export default PostList;
+}

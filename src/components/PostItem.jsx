@@ -1,12 +1,21 @@
-// components/PostItem.jsx
-export default function PostItem({ post }) {
+export default function PostItem({ post, onDelete }) {
   return (
-    <div className="bg-white shadow-md rounded-lg p-4 mb-4">
-      <h3 className="text-lg font-bold">{post.title}</h3>
-      <p className="text-gray-700 mt-2">{post.content}</p>
-      <p className="text-sm text-gray-500 mt-2">By {post.author || "Anonymous"}</p>
+    <div className="bg-white p-4 shadow rounded">
+
+      {post.image && (
+        <img
+          src={post.image}
+          className="w-full h-40 object-cover"
+        />
+      )}
+
+      <h3>{post.title}</h3>
+      <p>{post.content}</p>
+
+      <button onClick={() => onDelete(post._id)}>
+        Delete
+      </button>
+
     </div>
   );
 }
-
-

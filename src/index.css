@@ -2,34 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Font & Global */
+/* 🌐 Global */
 body {
   @apply bg-gray-50 text-gray-900 font-sans leading-relaxed;
 }
 
 /* 🌐 Navbar */
 .navbar {
-  @apply bg-white/90 backdrop-blur-md shadow-md sticky top-0 z-50;
+  @apply bg-white/80 backdrop-blur-lg shadow-md sticky top-0 z-50;
 }
 .navbar-container {
   @apply container mx-auto px-8 py-4 flex justify-between items-center;
 }
 .navbar-logo {
-  @apply text-2xl font-extrabold text-blue-600 tracking-tight;
+  @apply text-2xl font-extrabold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent;
 }
 .navbar-links {
   @apply flex items-center space-x-8 text-gray-700 font-medium;
 }
 .navbar-link {
-  @apply hover:text-blue-600 transition;
+  @apply hover:text-blue-600 transition duration-300;
 }
 .navbar-btn {
-  @apply ml-4 bg-blue-600 text-white px-5 py-2 rounded-lg shadow hover:bg-blue-700 transition;
+  @apply ml-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-5 py-2 rounded-xl shadow-md hover:opacity-90 transition;
 }
 
 /* 🌐 Footer */
 .footer {
-  @apply bg-gray-900 text-gray-300 py-10 mt-10;
+  @apply bg-gray-950 text-gray-400 py-10 mt-10;
 }
 .footer-container {
   @apply container mx-auto px-6 text-center;
@@ -49,7 +49,7 @@ body {
 
 /* 📰 Post Card */
 .post-card {
-  @apply bg-white rounded-xl shadow-md p-6 flex flex-col hover:shadow-xl transition;
+  @apply bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300;
 }
 .post-title {
   @apply text-xl font-semibold text-gray-800 mb-2;
